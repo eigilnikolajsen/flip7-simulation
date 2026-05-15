@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root {
+	scrollbar-gutter: stable;
+}
+
+button,
+input {
+	@apply cursor-pointer border bg-gray-200;
+}
