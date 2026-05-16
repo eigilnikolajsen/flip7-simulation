@@ -1,9 +1,7 @@
 {
 	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"editor.formatOnSave": true,
-	"editor.formatOnSaveMode": "file",
 	"editor.codeActionsOnSave": {
-		"source.format.oxc": "always",
 		"source.fixAll.oxc": "always",
 		"source.fixAllDangerous.oxc": "always",
 		"source.organizeImports": "always",
@@ -12,8 +10,9 @@
 	"files.associations": { "*.css": "tailwindcss", "*.svg": "html" },
 	"oxc.enable": true,
 	"oxc.typeAware": true,
-	// "oxc.lint.run": "onSave",
-	"oxc.lint.run": "onType",
-	//   "oxc.fmt.configPath": "vite.config.ts",
+	"oxc.configPath": "./oxlint.config.ts",
+	"oxc.fmt.configPath": "./oxfmt.config.ts",
+	"oxc.lint.run": "onSave",
+	"editor.formatOnSaveMode": "file",
 	"search.exclude": { "**/node_modules": true, "**/dist": true, "**/*.lock": true }
 }

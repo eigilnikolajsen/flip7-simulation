@@ -29,7 +29,13 @@ const cardSchema = v.union([
 type Player = v.InferOutput<typeof playerSchema>;
 const playerSchema = v.object({
 	id: v.string(),
-	strategy: v.union([v.literal("random"), v.literal("smart")]),
+	index: v.number(),
+	strategy: v.variant("type", [
+		v.object({ type: v.literal("numberOfCards"), numberOfCards: v.number() }),
+		v.object({ type: v.literal("threshold"), threshold: v.number() }),
+		v.object({ type: v.literal("flip7") }),
+		v.object({ type: v.literal("catchLeader") }),
+	]),
 });
 
 type Simulation = v.InferOutput<typeof simulationSchema>;

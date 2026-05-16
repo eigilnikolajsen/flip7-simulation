@@ -1,23 +1,24 @@
-{
-	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"categories": {
-		"correctness": "error",
-		"nursery": "warn",
-		"pedantic": "warn",
-		"perf": "warn",
-		"restriction": "warn",
-		"style": "warn",
-		"suspicious": "warn"
+import { defineConfig } from "oxlint";
+
+export default defineConfig({
+	categories: {
+		correctness: "error",
+		nursery: "warn",
+		pedantic: "warn",
+		perf: "warn",
+		restriction: "warn",
+		style: "warn",
+		suspicious: "warn",
 	},
-	"options": { "typeAware": true, "typeCheck": true },
-	"overrides": [
+	options: { typeAware: true, typeCheck: true },
+	overrides: [
 		{
-			"files": ["**/*.config.*"],
-			"rules": { "import/default": "off", "import/no-default-export": "off" }
-		}
+			files: ["**/*.config.*"],
+			rules: { "import/default": "off", "import/no-default-export": "off" },
+		},
 	],
-	"plugins": ["oxc", "import", "jsx-a11y", "unicorn", "typescript", "eslint", "promise"],
-	"rules": {
+	plugins: ["oxc", "import", "jsx-a11y", "unicorn", "typescript", "eslint", "promise"],
+	rules: {
 		"eslint/capitalized-comments": "off",
 		"eslint/complexity": "off",
 		"eslint/id-length": "off",
@@ -60,6 +61,6 @@
 		"unicorn/no-nested-ternary": "off",
 		"unicorn/no-null": "off",
 		"unicorn/prefer-structured-clone": "off",
-		"unicorn/prefer-top-level-await": "off"
-	}
-}
+		"unicorn/prefer-top-level-await": "off",
+	},
+});

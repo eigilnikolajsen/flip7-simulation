@@ -1,7 +1,0 @@
-{
-	"$schema": "./node_modules/oxfmt/configuration_schema.json",
-	"objectWrap": "collapse",
-	"sortTailwindcss": { "stylesheet": "src/style.css" },
-	"sortImports": true,
-	"useTabs": true
-}

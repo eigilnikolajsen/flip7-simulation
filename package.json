@@ -18,6 +18,7 @@
 		"vite-plugin-solid": "2.11.12"
 	},
 	"devDependencies": {
+		"oxlint-tsgolint": "0.22.1",
 		"typescript": "6.0.2",
 		"vite": "npm:@voidzero-dev/vite-plus-core@latest",
 		"vite-plus": "latest"
