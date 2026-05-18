@@ -6,7 +6,7 @@ import { globalStoreSchema } from "./schemas";
 
 const KEY = "flip7-simulation-store";
 
-const defaultGlobalStore: GlobalStore = { currentSimulation: null, simulations: [] };
+const defaultGlobalStore: GlobalStore = { currentSimulationId: null, simulations: [] };
 
 const getGlobalStore = (): GlobalStore => {
 	const store = globalThis.localStorage.getItem(KEY);

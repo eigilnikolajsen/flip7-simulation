@@ -47,7 +47,7 @@ const simulationSchema = v.object({
 
 type GlobalStore = v.InferOutput<typeof globalStoreSchema>;
 const globalStoreSchema = v.object({
-	currentSimulation: v.nullable(simulationSchema),
+	currentSimulationId: v.nullable(v.string()),
 	simulations: v.array(simulationSchema),
 });
 

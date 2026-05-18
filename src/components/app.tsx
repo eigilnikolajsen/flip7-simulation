@@ -13,7 +13,10 @@ const App: VoidComponent = () => {
 	});
 
 	return (
-		<main class="wrap-break-word antialiased [font-synthesis:none]">
+		<main
+			class="min-h-dvh wrap-break-word antialiased [font-synthesis:none]"
+			aria-labelledby="app-heading"
+		>
 			<Manager />
 		</main>
 	);

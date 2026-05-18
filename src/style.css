@@ -2,9 +2,180 @@
 
 :root {
 	scrollbar-gutter: stable;
+	color-scheme: light;
+
+	/* Hue ~155: calm, analytical; restrained chroma on surfaces */
+	--canvas: oklch(0.985 0 180);
+	--surface: oklch(0.968 0 180);
+	--raised: oklch(0.995 0 180);
+	--border: oklch(0.89 0 180);
+	--border-strong: oklch(0.8 0 180);
+	--ink: oklch(0.32 0 180);
+	--ink-muted: oklch(0.47 0 180);
+	--ink-faint: oklch(0.58 0 180);
+	--accent: oklch(0.48 0 180);
+	--accent-hover: oklch(0.43 0 180);
+	--accent-muted: oklch(0.97 0 180);
+	--danger: oklch(0.5 0.09 25);
+	--danger-surface: oklch(0.975 0.016 25);
+	--ring: oklch(0.5 0 180);
+}
+
+body {
+	background: var(--canvas);
+	color: var(--ink);
+	font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+}
+
+.material-symbols-outlined {
+	font-variation-settings:
+		"FILL" 0,
+		"wght" 270,
+		"GRAD" 0,
+		"opsz" 24;
+}
+
+/* Controls */
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
 }
 
 button,
-input {
-	@apply cursor-pointer border bg-gray-200;
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+	transition-property: color, background-color, border-color, box-shadow;
+	transition-duration: 140ms;
+	transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	button,
+	input:not([type="checkbox"]):not([type="radio"]),
+	select {
+		transition-duration: 0.01ms;
+	}
+}
+
+.btn {
+	@apply inline-flex cursor-pointer items-center justify-center gap-0 rounded-lg border p-1 text-sm font-medium;
+	border-color: var(--border);
+	background: var(--raised);
+	color: var(--ink);
+
+	span:not(.material-symbols-outlined) {
+		@apply px-2;
+	}
+}
+
+.btn:hover:not(:disabled) {
+	background: var(--surface);
+	border-color: var(--border-strong);
+}
+
+.btn:active:not(:disabled) {
+	filter: brightness(0.97);
+}
+
+.btn:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+}
+
+.btn:disabled {
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+.btn-primary {
+	border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+	background: var(--accent);
+	color: oklch(0.99 0.01 155);
+}
+
+.btn-primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+	filter: brightness(0.94);
+}
+
+.btn-primary:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+}
+
+.btn-ghost {
+	background: transparent;
+	box-shadow: none;
+	border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+	background: var(--surface);
+	border-color: var(--border);
+}
+
+.btn-ghost:active:not(:disabled) {
+	filter: brightness(0.98);
+}
+
+.btn-danger {
+	border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+	background: var(--danger-surface);
+	color: var(--danger);
+	box-shadow: none;
+}
+
+.btn-danger:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--danger) 12%, var(--raised));
+}
+
+.btn-danger:active:not(:disabled) {
+	filter: brightness(0.97);
+}
+
+.btn-danger:focus-visible {
+	outline: 2px solid color-mix(in srgb, var(--danger) 55%, var(--ink));
+	outline-offset: 2px;
+}
+
+.input,
+.select {
+	@apply w-full appearance-none rounded-lg border px-3 py-2 text-sm;
+	border-color: var(--border);
+	background: var(--raised);
+	color: var(--ink);
+}
+
+.select::after {
+	content: "chevron_down";
+	position: absolute;
+}
+
+.input:focus-visible,
+.select:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+	border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.input:disabled,
+.select:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.field-label {
+	@apply block text-xs font-medium;
+	color: var(--ink-muted);
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
 }

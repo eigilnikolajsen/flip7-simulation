@@ -12,14 +12,14 @@
 	"dependencies": {
 		"@tailwindcss/vite": "4.3.0",
 		"es-toolkit": "1.46.1",
-		"solid-js": "1.9.12",
+		"solid-js": "1.9.13",
 		"tailwindcss": "4.3.0",
 		"valibot": "1.4.0",
 		"vite-plugin-solid": "2.11.12"
 	},
 	"devDependencies": {
 		"oxlint-tsgolint": "0.22.1",
-		"typescript": "6.0.2",
+		"typescript": "6.0.3",
 		"vite": "npm:@voidzero-dev/vite-plus-core@latest",
 		"vite-plus": "latest"
 	},
